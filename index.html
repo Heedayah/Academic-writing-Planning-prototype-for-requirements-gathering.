@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Academic Writing Planner</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--bd:#c9d1dc;--ac:#2f5d9e}*{box-sizing:border-box}
+body{margin:0;font:14px system-ui,sans-serif;color:#1f2937;background:#f7f8fa;height:100vh;display:flex;flex-direction:column}
+button,select,input,textarea{font:inherit;color:inherit}
+button{background:#fff;border:1px solid var(--bd);border-radius:5px;padding:4px 9px;cursor:pointer}button:hover{background:#eef2f7}button:disabled{opacity:.4}
+input,textarea,select{border:1px solid var(--bd);border-radius:5px;padding:5px;background:#fff;width:100%}
+:focus-visible{outline:3px solid #d97706;outline-offset:1px}
+#app{display:flex;flex-direction:column;height:100vh}
+.hd{background:#fff;border-bottom:1px solid var(--bd);padding:6px 10px;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+.hd input,.hd select{width:auto}.hd .tp{flex:1;min-width:220px}.sp{flex:1}
+.tab.on{background:var(--ac);color:#fff}.sm{font-size:12px;color:#64748b}
+.gx{background:#fff7e0;border:1px solid #f1c75b;border-radius:14px;padding:2px 10px;font-weight:600;display:inline-flex;gap:6px;align-items:center}
+.bar{background:#e2e8f0;border-radius:6px;height:9px;overflow:hidden;min-width:90px;flex:1}.bar i{display:block;height:100%;background:#16a34a;transition:width .4s}
+#fb{color:#15803d;font-weight:600;font-size:12px;min-width:10px}
+.main{display:flex;flex:1;min-height:0;gap:8px;padding:8px}
+#bank{width:270px;background:#fff;border:1px solid var(--bd);border-radius:6px;padding:8px;overflow:auto}#bank.c{width:44px;overflow:hidden}
+#ws{flex:1;min-width:0;display:flex;flex-direction:column;background:#fff;border:1px solid var(--bd);border-radius:6px;padding:8px;overflow:auto}
+#gp{width:300px;background:#fffdf5;border:1px solid #f1c75b;border-radius:6px;padding:8px;overflow:auto}#gp h4{margin:12px 0 4px}
+.ch{border:1px solid #e5d9a8;border-radius:6px;padding:6px;margin:6px 0;background:#fff}.bg{display:flex;gap:6px;border:1px solid #e5d9a8;border-radius:6px;padding:5px;margin:4px 0;background:#fff}.bg.lk{opacity:.5;filter:grayscale(1)}
+.oh{display:flex;gap:6px;align-items:center;margin-bottom:6px;flex-wrap:wrap}.oh h3,#bank h3{margin:0;flex:1}
+.sec{border:1px solid var(--bd);border-radius:6px;padding:6px;margin-bottom:8px;background:#fbfcfd}
+.sh{display:flex;gap:5px;align-items:center;flex-wrap:wrap}.bdg{font-size:12px;color:#475569;background:#e2e8f0;border-radius:9px;padding:1px 8px}
+.card{border:1px solid #94a3b8;border-radius:6px;padding:6px;margin:6px 0;display:flex;gap:6px;align-items:flex-start;flex-wrap:wrap}
+.card.sel{outline:3px solid var(--ac)}.card .b{flex:1;min-width:90px}.card small{display:block;color:#334155}
+.h{cursor:grab;padding:0 4px;user-select:none;font-size:16px}.hint{color:#64748b;margin:6px 2px}
+.empty{text-align:center;padding:40px 10px;color:#475569}.empty button{background:var(--ac);color:#fff;font-size:16px;padding:8px 18px}
+.dragging [data-drop]{outline:2px dashed var(--ac)}.over{background:#e8f0fb!important}
+#mm{flex:1;min-height:420px;position:relative;overflow:hidden;border:1px solid var(--bd);background:#fff;touch-action:none;cursor:grab}
+#world{position:absolute;left:0;top:0;transform-origin:0 0}#ln{position:absolute;left:0;top:0;overflow:visible;width:1px;height:1px}
+.n{position:absolute;transform:translate(-50%,-50%);border:1px solid #64748b;border-radius:6px;padding:5px 8px;width:150px;text-align:center;font-size:13px;cursor:move;user-select:none}
+.n.sec2{background:#f1f5f9;cursor:default}.n.ctr{background:#dde3ec;width:190px;font-weight:600;cursor:default}.n.sel{outline:3px solid var(--ac)}.n small{display:block}
+#toast{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:#1f2937;color:#fff;padding:7px 14px;border-radius:6px;display:none}
+#ov{position:fixed;inset:0;background:#0006;display:none;align-items:center;justify-content:center}
+#md2{background:#fff;border-radius:8px;padding:16px;width:min(520px,94vw);max-height:90vh;overflow:auto}
+#md2 label{display:block;margin:8px 0 2px;font-weight:600}.err{color:#b91c1c;min-height:18px}
+.sw{display:inline-block;margin:2px;padding:3px 7px;border:1px solid #64748b;border-radius:5px;font-weight:400!important}
+.ent{max-width:520px;margin:30px auto;background:#fff;border:1px solid var(--bd);border-radius:8px;padding:20px}.ent label{display:block;margin:10px 0 2px;font-weight:600}
+.pop{position:fixed;z-index:1000;background:#16a34a;color:#fff;padding:3px 10px;border-radius:12px;font-weight:600;pointer-events:none;box-shadow:0 2px 6px #0003;animation:fl 2s ease-out forwards}@keyframes fl{0%{opacity:0;transform:translateY(8px)}12%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0;transform:translateY(-30px)}}
+#gts{position:fixed;right:14px;bottom:14px;display:flex;flex-direction:column;gap:6px;z-index:1000}.gt{background:#fff7e0;border:1px solid #f1c75b;border-left:5px solid #d97706;border-radius:6px;padding:8px 14px;box-shadow:0 2px 8px #0003;max-width:320px}
+.dragging-s .sec{outline:2px dashed var(--ac)}
+</style></head><body>
+<div id="app"></div><div id="toast" role="status"></div><div id="gts" role="status" aria-live="polite"></div><div id="ov"><div id="md2" role="dialog" aria-modal="true"></div></div>
+<script>
+/* ===== central gamification configuration (edit after pilot) ===== */
+const CFG={xp:{pos:5,create:10,elab:5,assign:10,conn:10,cx:15,chal:20,fin:30},ms:{ideas:3,secs:3},
+diff:{Easy:{ideas:3,secs:2,bb:3,ab:2,ct:1,ep:1},Medium:{ideas:5,secs:3,bb:5,ab:3,ct:3,ep:1},Hard:{ideas:8,secs:4,bb:8,ab:5,ct:5,ep:2}},
+ach:[['explorer','Idea Explorer','Create five distinct, manually created idea cards','🔍'],['connect','Connection Builder','Create three unique relationships between ideas','🔗'],['critical','Critical Thinker','Assign at least one counterargument to the outline','⚖️'],['architect','Outline Architect','Assign ideas to at least three essay sections','🏛️'],['complete','Planning Complete','Select Finish Planning','🏁']],
+ch:[['main','Build Your Essay Plan','Select a position, generate ideas and assign them to sections.'],['bb','Brainstorming Challenge','Generate manually created ideas.'],['ab','Argument Builder','Organise argument cards into essay sections.'],['ct','Connect Your Thinking','Create unique relationships between ideas (mind map).'],['ep','Explore Another Perspective','Assign counterargument cards to the outline.']]};
+const $=s=>document.querySelector(s),esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const uid=p=>p+Math.random().toString(36).slice(2,8)+Date.now().toString(36).slice(-3);
+const PAL=[['#dbeafe','Blue'],['#fef3c7','Yellow'],['#dcfce7','Green'],['#fce7f3','Pink'],['#ede9fe','Purple'],['#e5e7eb','Grey']];
+const CATS=['Argument','Counterargument','Evidence or Example','Rebuttal','General Idea'],CC=['#dbeafe','#fef3c7','#dcfce7','#fce7f3','#e5e7eb'];
+const LABS=['Supports','Opposes','Elaborates','Provides evidence','Related to'];
+const CK=['Identify an argumentative position','Generate ideas','Organise ideas into an outline','Consider supporting arguments','Consider an opposing perspective','Review the outline'];
+const WK=['topic','pos','ideas','bank','secs','rels','cats','labels'],KEY='awp:workspace';
+let S=null,U=[],R=[],sel=null,conn=null,mid=null,mrid=null,view='outline',P={},Z=1,PX=0,PY=0,fb='',drag=null,dragId=null,dragSec=null;
+const snap=()=>JSON.stringify(WK.reduce((o,k)=>(o[k]=S[k],o),{})),sec=id=>S.secs.find(s=>s.id===id);
+const loc=id=>S.bank.includes(id)?{key:'bank',list:S.bank}:(s=>({key:s.id,list:s.ideas}))(S.secs.find(s=>s.ideas.includes(id)));
+function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(e.h);e.h=setTimeout(()=>e.style.display='none',2200)}
+const gtoast=t=>{if(!(S.set.on&&S.set.notif))return;const d=document.createElement('div');d.className='gt';d.textContent='🏅 '+t;$('#gts').appendChild(d);setTimeout(()=>d.remove(),4500)};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Could not save locally')}}
+function mut(fn){const b=snap();fn();U.push(b);if(U.length>100)U.shift();R=[];evalG();save();render()}
+function undo(){if(!U.length)return toast('Nothing to undo');R.push(snap());Object.assign(S,JSON.parse(U.pop()));evalG();save();render();toast('Undone')}
+function redo(){if(!R.length)return toast('Nothing to redo');U.push(snap());Object.assign(S,JSON.parse(R.pop()));evalG();save();render();toast('Redone')}
+/* ===== gamification ===== */
+const newG=()=>({xp:0,f:{},cr:{},el:{},as:{},cn:{},ach:{},msn:{},ch:{main:'active',bb:'avail',ab:'avail',ct:'avail',ep:'avail'}});
+const newSet=()=>({on:1,pts:1,ach:1,prog:1,chal:1,notif:1,diff:'Medium',panel:1});
+let lx=200,ly=120;document.addEventListener('pointerdown',e=>{lx=e.clientX;ly=e.clientY},true);
+function pop(m){if(!S.set.notif)return;const k=document.querySelectorAll('.pop').length,d=document.createElement('div');d.className='pop';d.textContent=m;d.style.left=Math.max(8,Math.min(lx,innerWidth-280))+'px';d.style.top=Math.max(8,ly-24-k*28)+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),2000)}
+function gain(n,msg){S.G.xp+=n;if(S.set.pts&&S.set.notif){fb=`+${n} XP — ${msg}`;pop(fb);const e=$('#fb');if(e)e.textContent=fb;clearTimeout(gain.h);gain.h=setTimeout(()=>{fb='';const e=$('#fb');if(e)e.textContent=''},3500)}}
+function award(o,k,n,msg){if(o[k])return false;o[k]=1;if(S.set.on)gain(n,msg);return true}
+function C(){const I=Object.values(S.ideas),out=i=>!S.bank.includes(i.id),ci=i=>S.cats.indexOf(i.cat);return{ideas:I.filter(i=>i.title.trim()).length,manual:I.filter(i=>i.manual).length,secs:S.secs.filter(s=>s.ideas.length).length,args:I.filter(i=>out(i)&&ci(i)===0).length,cx:I.filter(i=>out(i)&&ci(i)===1).length,conn:S.rels.length}}
+function reqs(id){const c=C(),d=CFG.diff[S.set.diff];return{main:[['Position selected',S.pos?1:0,1],['Ideas generated',c.ideas,d.ideas],['Populated sections',c.secs,d.secs]],bb:[['Ideas generated',c.manual,d.bb]],ab:[['Arguments organised',c.args,d.ab]],ct:[['Connections created',c.conn,d.ct]],ep:[['Counterarguments in outline',c.cx,d.ep]]}[id]}
+const met=id=>reqs(id).every(r=>r[1]>=r[2]);
+function miles(){const c=C();return[['Identify your position',!!S.pos],['Generate ideas',c.ideas>=CFG.ms.ideas],['Organise your outline',c.secs>=CFG.ms.secs],['Consider another perspective',c.cx>=1],['Review your outline',!!S.reviewed,1]]}
+function evalG(){if(!S||!S.G)return;const G=S.G,on=S.set.on;
+S.secs.forEach(s=>s.ideas.forEach(id=>award(G.as,id,CFG.xp.assign,'Idea assigned to section')));
+S.rels.forEach(r=>award(G.cn,[r.a,r.b].sort().join('|'),CFG.xp.conn,'Ideas connected'));
+if(C().cx>0)award(G.f,'cx',CFG.xp.cx,'Counterargument in outline');
+if(!on)return;const c=C();
+const A={explorer:Object.keys(G.cr).length>=5,connect:Object.keys(G.cn).length>=3,critical:!!G.f.cx,architect:c.secs>=3,complete:!!G.f.fin};
+CFG.ach.forEach(a=>{if(A[a[0]]&&!G.ach[a[0]]){G.ach[a[0]]=1;gtoast('Achievement unlocked: '+a[1])}});
+if(S.set.chal)CFG.ch.forEach(h=>{if(G.ch[h[0]]==='active'&&met(h[0])){G.ch[h[0]]='done';gain(CFG.xp.chal,'Challenge completed');gtoast('Challenge completed: '+h[1])}});
+miles().forEach((m,i)=>{if(m[1]&&!G.msn[i]){G.msn[i]=1;if(S.set.notif&&S.set.prog)pop('✔ Milestone completed: '+m[0])}})}
+/* ===== entry / reset ===== */
+function entry(){$('#app').innerHTML=`<div class="ent"><h2>Academic Writing Planner</h2>
+<label for="et">Writing topic</label><textarea id="et" rows="3"></textarea>
+<label for="ep">Your position</label><select id="ep"><option>Agree</option><option>Disagree</option><option>Undecided</option></select>
+<p class="err" id="ee"></p><button data-a="go" style="background:var(--ac);color:#fff">Start planning</button>
+<p class="sm">Your work is saved only in this browser. Nothing is uploaded.</p></div>`}
+function go(){const t=$('#et').value.trim();if(!t)return $('#ee').textContent='Please enter your writing topic.';begin(t,$('#ep').value,keep)}
+let keep=null;
+function begin(topic,pos,old){S={topic,pos,nick:old?old.nick:'Guest',ideas:{},bank:[],secs:[],rels:[],cats:[...CATS],labels:[...LABS],check:{},done:0,G:newG(),set:old?old.set:newSet()};U=[];R=[];view='outline';sel=null;evalG();award(S.G.f,'pos',CFG.xp.pos,'Position selected');evalG();save();render()}
+/* ===== modal ===== */
+function modal(h){$('#md2').innerHTML=h;$('#ov').style.display='flex';const f=$('#md2').querySelector('input,button,textarea');f&&f.focus()}
+function closeModal(){$('#ov').style.display='none';mid=null;mrid=null}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();if(e.key==='Enter'&&e.target.id==='ai'){e.preventDefault();A.aok()}if(e.key==='Enter'&&e.target.id==='ci'){e.preventDefault();(window.rco&&$('[data-a=rencat2]')?A.rencat2:A.newcat2)()}if(e.key==='Enter'&&e.target.id==='li'){e.preventDefault();A.newlab2()}if(S&&(e.ctrlKey||e.metaKey)&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)){const k=e.key.toLowerCase();if(k==='z'&&!e.shiftKey){e.preventDefault();undo()}else if(k==='y'||(k==='z'&&e.shiftKey)){e.preventDefault();redo()}}});
+const catOpts=c=>S.cats.map(x=>`<option ${x===c?'selected':''}>${esc(x)}</option>`).join('');
+function ideaModal(id,cont){mid=id;const i=id?S.ideas[id]:{title:'',desc:'',cat:S.cats[0],color:CC[0]},cur=id?loc(id).key:(cont||'bank');
+modal(`<h3>${id?'Edit idea':'New idea'}</h3><label for="mt">Title / main idea</label><input id="mt" value="${esc(i.title)}"><label for="mx">Description (optional)</label><textarea id="mx" rows="3">${esc(i.desc)}</textarea>
+<label for="mc">Category</label><select id="mc">${catOpts(i.cat)}</select><button data-a="newcat">New category</button> <button data-a="rencat">Rename category</button><div id="cx"></div>
+<label>Colour</label>${PAL.map(([c,n])=>`<label class="sw" style="background:${c}"><input type="radio" name="mk" value="${c}" ${c===i.color?'checked':''} style="width:auto"> ${n}</label>`).join('')}
+<label for="ms">Move to</label><select id="ms"><option value="bank">Idea Bank</option>${S.secs.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select>
+<p class="err" id="me"></p><button data-a="msave" style="background:var(--ac);color:#fff">Save</button> <button data-a="mclose">Cancel</button>${id?` <button data-a="dup" data-id="${id}">Duplicate</button> <button data-a="del" data-id="${id}">Delete</button>`:''}`);$('#ms').value=cur}
+function msave(){const t=$('#mt').value.trim();if(!t)return $('#me').textContent='Please enter a title for the idea.';
+const d=$('#mx').value,c=$('#mc').value,k=document.querySelector('[name=mk]:checked').value,to=$('#ms').value,id=mid;
+mut(()=>{if(!id){const n=uid('i'),o={id:n,title:t,desc:d,cat:c,color:k,manual:1};if(view==='map'){o.x=Math.round((($('#mm').clientWidth/2)-PX)/Z+Math.random()*60-30);o.y=Math.round((($('#mm').clientHeight/2)-PY)/Z+Math.random()*60-30)}
+S.ideas[n]=o;(to==='bank'?S.bank:sec(to).ideas).push(n);award(S.G.cr,n,CFG.xp.create,'Idea created')}
+else{const i=S.ideas[id];i.title=t;i.desc=d;i.cat=c;i.color=k;if(d.trim())award(S.G.el,id,CFG.xp.elab,'Idea elaborated');const f=loc(id);if(f.key!==to){f.list.splice(f.list.indexOf(id),1);(to==='bank'?S.bank:sec(to).ideas).push(id)}}});
+closeModal();toast(id?'Idea updated':'Idea created')}
+function dup(id){const o=S.ideas[id];mut(()=>{const n=uid('i'),c={...o,id:n,title:o.title+' (copy)',manual:0};if(c.x!=null){c.x+=30;c.y+=30}S.ideas[n]=c;const f=loc(id);f.list.splice(f.list.indexOf(id)+1,0,n)});closeModal();toast('Idea duplicated')}
+let cbk=null;
+function ask(t,v,f,empty){cbk={f,empty};modal(`<h3>${t}</h3><input id="ai" value="${esc(v||'')}"><p class="err" id="ae"></p><button data-a="aok" style="background:var(--ac);color:#fff">OK</button> <button data-a="mclose">Cancel</button>`);$('#ai').select()}
+function yes(msg,f){cbk={f};modal(`<h3>Please confirm</h3><p>${msg}</p><button data-a="yok" style="background:var(--ac);color:#fff">Confirm</button> <button data-a="mclose">Cancel</button>`)}
+function del(id){yes('Delete this idea? (You can Undo.)',()=>{mut(()=>{const f=loc(id);f.list.splice(f.list.indexOf(id),1);S.rels=S.rels.filter(r=>r.a!==id&&r.b!==id);delete S.ideas[id]});sel=null;toast('Idea deleted')})}
+function moveTo(id,to,before){const f=loc(id),tl=to==='bank'?S.bank:sec(to).ideas;if(before===id||(f.key===to&&!before&&tl[tl.length-1]===id))return;
+mut(()=>{f.list.splice(f.list.indexOf(id),1);const i=before&&tl.includes(before)?tl.indexOf(before):tl.length;tl.splice(i,0,id)});toast(f.key!==to?'Idea moved':'Idea reordered')}
+function card(id){const i=S.ideas[id];return `<div class="card ${sel===id?'sel':''}" data-card="${id}" data-id="${id}" style="background:${i.color}" tabindex="0"><span class="h" draggable="true" data-drag="${id}" title="Drag handle" aria-label="Drag handle">⠿</span><div class="b"><b>${esc(i.title)}</b><small>${esc(i.cat)}</small>${i.desc?`<small>${esc(i.desc)}</small>`:''}</div><button data-a="edit" data-id="${id}">Edit</button></div>`}
+/* ===== views ===== */
+const gOn=()=>S.set.on,showPanel=()=>gOn()&&S.set.panel&&(S.set.prog||S.set.chal||S.set.ach),gckl=()=>gOn()&&S.set.prog;
+function head(){const s=S.set,g=S.G,n=Object.keys(g.ach).length,m=miles().filter(x=>x[1]).length;
+return `<div class="hd"><b>Academic Writing Planner</b><span class="sm">${esc(S.nick||'Guest')}</span><button data-a="nick" aria-label="Edit display name" title="Edit display name">✎</button>
+<input class="tp" data-f="topic" value="${esc(S.topic)}" aria-label="Writing topic"><select data-f="pos" aria-label="Position">${['Agree','Disagree','Undecided'].map(p=>`<option ${p===S.pos?'selected':''}>${p}</option>`).join('')}</select>
+<button class="tab ${view==='outline'?'on':''}" data-a="vo">Outline</button><button class="tab ${view==='map'?'on':''}" data-a="vm">Mind Map</button>
+<button data-a="undo" ${U.length?'':'disabled'}>↶ Undo</button><button data-a="redo" ${R.length?'':'disabled'}>↷ Redo</button>
+${gOn()?`${s.pts?`<span class="gx">⭐ ${g.xp} XP</span>`:''}${s.prog?`<span class="gx" title="Planning milestones">${m}/5<span class="bar"><i style="width:${m*20}%"></i></span>${m*20}%</span>`:''}${s.ach?`<span class="gx">🏅 ${n}/${CFG.ach.length}</span>`:''}<span id="fb">${esc(fb)}</span><button data-a="gpt">${s.panel?'Hide':'Show'} My Progress</button>`:''}
+<button data-a="gset">⚙ Gamification</button><span class="sp"></span><button data-a="finish" style="background:var(--ac);color:#fff">Finish Planning</button><button data-a="reset">Reset</button></div>`}
+function bankH(){const c=S.bankC;return `<div id="bank" class="${c?'c':''}" data-drop="bank"><div class="oh"><button data-a="bk" aria-label="${c?'Expand':'Collapse'} Idea Bank">${c?'»':'«'}</button>${c?'':'<h3>Idea Bank</h3>'}</div>${c?'':`<button data-a="add" data-id="bank" style="width:100%;border-style:dashed">+ Add Idea</button>${S.bank.map(card).join('')||'<p class="hint">No unassigned ideas</p>'}`}</div>`}
+function ckH(){if(gckl())return '';return `<details style="margin-top:8px"><summary>Planning checklist (optional)</summary>${CK.map((t,i)=>`<label style="display:block;margin:4px"><input type="checkbox" style="width:auto" data-ck="${i}" ${S.check[i]?'checked':''}> ${t}</label>`).join('')}</details>`}
+function outline(){return `<div class="oh"><h3>Essay Outline</h3><button data-a="addsec">+ Add Section</button></div>`+(S.secs.length?'':`<div class="empty"><p>Create your own essay structure by adding sections.</p><button data-a="addsec">+ Add Section</button></div>`)+S.secs.map((s,i)=>`<section class="sec" data-drop="${s.id}"><div class="sh"><span class="h" draggable="true" data-sdrag="${s.id}" title="Drag to reorder section" aria-label="Drag section to reorder">⠿</span><button data-a="tog" data-id="${s.id}" aria-label="Collapse or expand section">${s.collapsed?'▸':'▾'}</button><b>${esc(s.name)}</b><span class="bdg">${s.ideas.length?s.ideas.length+' idea'+(s.ideas.length>1?'s':''):'Empty'}</span><span class="sp"></span><button data-a="add" data-id="${s.id}">+ Idea</button><button data-a="ren" data-id="${s.id}">Rename</button><button data-a="up" data-id="${s.id}" ${i?'':'disabled'} aria-label="Move section up">↑</button><button data-a="dn" data-id="${s.id}" ${i<S.secs.length-1?'':'disabled'} aria-label="Move section down">↓</button><button data-a="dsec" data-id="${s.id}">Delete</button></div>${s.collapsed?'':s.ideas.map(card).join('')||'<p class="hint">Drop ideas or add an idea here</p>'}</section>`).join('')+ckH()}
+function panel(){const s=S.set,g=S.G,m=miles(),dn=m.filter(x=>x[1]).length,st={main:{active:'Active',done:'Completed'},o:{avail:'Available',active:'In progress',done:'Completed',abandoned:'Abandoned'}};
+let h=`<aside id="gp"><div class="oh"><h3>My Progress</h3><button data-a="gpt" aria-label="Close panel">×</button></div><p class="sm">Optional guides for planning, not a measure of writing quality.</p>`;
+if(s.prog)h+=`<h4>Progress</h4><div style="display:flex;gap:6px;align-items:center"><div class="bar"><i style="width:${dn*20}%"></i></div><b>${dn}/5 · ${dn*20}%</b></div>`+m.map((x,i)=>`<div style="margin:4px 0">${x[1]?'✅':'⬜'} ${x[0]}${x[2]?` <label style="display:inline"><input type="checkbox" style="width:auto" data-rv ${S.reviewed?'checked':''}> I have reviewed it</label>`:''}</div>`).join('');
+if(s.chal)h+=`<h4>Challenges <span class="sm">(difficulty: ${s.diff})</span></h4>`+CFG.ch.map(([id,nm,ds])=>{const r=reqs(id),stt=g.ch[id],isM=id==='main';return `<div class="ch"><b>${nm}</b> <span class="bdg">${(isM?st.main[stt]:st.o[stt])||'Available'}</span><div class="sm">${ds}</div>${r.map(q=>`<div style="font-size:12px">${q[0]}: ${Math.min(q[1],q[2])}/${q[2]}</div><div class="bar"><i style="width:${Math.min(100,q[1]/q[2]*100)}%"></i></div>`).join('')}<div class="sm">Reward: +${CFG.xp.chal} XP</div>${!isM&&stt!=='done'?`<button data-a="chs" data-id="${id}">${stt==='active'?'Abandon':stt==='abandoned'?'Restart':'Start'}</button>`:''}</div>`}).join('');
+if(s.ach)h+='<h4>Achievements</h4>'+CFG.ach.map(a=>`<div class="bg ${g.ach[a[0]]?'':'lk'}"><span style="font-size:22px">${a[3]}</span><div><b>${a[1]}</b> ${g.ach[a[0]]?'(unlocked)':'(locked)'}<div class="sm">${a[2]}</div></div></div>`).join('');
+return h+'</aside>'}
+function layout(){const n=S.secs.length;P={c:{x:0,y:0}};S.secs.forEach((s,i)=>{const a=(-90+i*360/n)*Math.PI/180;P[s.id]={x:Math.cos(a)*270,y:Math.sin(a)*270,a}});
+S.secs.forEach(s=>s.ideas.forEach((id,k)=>{const o=S.ideas[id];if(o.x==null){const p=P[s.id],m=s.ideas.length,off=(k-(m-1)/2)*80;o.x=Math.round(p.x+Math.cos(p.a)*150-Math.sin(p.a)*off);o.y=Math.round(p.y+Math.sin(p.a)*150+Math.cos(p.a)*off)}}));
+S.bank.forEach((id,k)=>{const o=S.ideas[id];if(o.x==null){o.x=-300+k*170;o.y=n?470:200+Math.floor(k/4)*90;if(!n)o.x=-250+(k%4)*170}})}
+function mapH(){layout();return `<div class="oh"><h3>Mind Map</h3><span id="seltools"></span><button data-a="add" data-id="bank">+ Idea</button><button data-a="zo" aria-label="Zoom out">−</button><button data-a="zi" aria-label="Zoom in">+</button><button data-a="fit">Fit</button><button data-a="vo">Close Mind Map ×</button></div>
+<div id="mm"><div id="world"><svg id="ln"></svg><div class="n ctr" data-n="c">${esc(S.topic)}<small>${esc(S.pos)}</small></div>${S.secs.map(s=>`<div class="n sec2" data-n="${s.id}" style="left:${P[s.id].x}px;top:${P[s.id].y}px">${esc(s.name)}</div>`).join('')}${Object.values(S.ideas).map(i=>`<div class="n ${sel===i.id?'sel':''}" data-n="${i.id}" style="left:${i.x}px;top:${i.y}px;background:${i.color}"><b>${esc(i.title)}</b><small>${esc(i.cat)}</small></div>`).join('')}</div></div>${ckH()}`}
+function render(){$('#app').innerHTML=head()+`<div class="main">${bankH()}<div id="ws">${view==='map'?mapH():outline()}</div>${showPanel()?panel():''}</div>`;if(view==='map'){tf();lines();tools()}}
+const ln=(a,b,c,w,d)=>`<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${c}" stroke-width="${w}" ${d?`stroke-dasharray="${d}"`:''}/>`;
+function lines(){let h='';S.secs.forEach(s=>{h+=ln(P.c,P[s.id],'#94a3b8',2);s.ideas.forEach(i=>h+=ln(P[s.id],S.ideas[i],'#cbd5e1',1.5,'5 4'))});
+S.rels.forEach(r=>{const a=S.ideas[r.a],b=S.ideas[r.b],x=(a.x+b.x)/2,y=(a.y+b.y)/2;h+=ln(a,b,'#2f5d9e',2.5)+`<circle data-rel="${r.id}" cx="${x}" cy="${y}" r="8" fill="#fff" stroke="#2f5d9e" tabindex="0" style="cursor:pointer"><title>Edit relationship</title></circle><text x="${x}" y="${y-12}" text-anchor="middle" font-size="12" fill="#1e3a8a">${esc(r.label)}</text>`});$('#ln').innerHTML=h}
+function tf(){const w=$('#world');if(w)w.style.transform=`translate(${PX}px,${PY}px) scale(${Z})`}
+function tools(){const e=$('#seltools');if(!e)return;e.innerHTML=conn?`Click the idea to connect to… <button data-a="cancelc">Cancel</button>`:sel&&S.ideas[sel]?`<b>${esc(S.ideas[sel].title)}</b> <button data-a="edit" data-id="${sel}">Edit</button><button data-a="dup" data-id="${sel}">Duplicate</button><button data-a="del" data-id="${sel}">Delete</button><button data-a="conn">Connect</button>`:'<span class="sm">Select an idea node</span>'}
+function zoom(nz,mx,my){nz=Math.min(2,Math.max(.3,nz));PX=mx-(mx-PX)*nz/Z;PY=my-(my-PY)*nz/Z;Z=nz;tf()}
+function fit(){const m=$('#mm'),xs=[],ys=[];Object.values(P).forEach(p=>{xs.push(p.x);ys.push(p.y)});Object.values(S.ideas).forEach(i=>{xs.push(i.x);ys.push(i.y)});const x0=Math.min(...xs)-110,x1=Math.max(...xs)+110,y0=Math.min(...ys)-60,y1=Math.max(...ys)+60;Z=Math.min(1.5,Math.min(m.clientWidth/(x1-x0),m.clientHeight/(y1-y0)));PX=m.clientWidth/2-(x0+x1)/2*Z;PY=m.clientHeight/2-(y0+y1)/2*Z;tf()}
+document.addEventListener('pointerdown',e=>{if(!S)return;const mm=e.target.closest('#mm');if(!mm||e.target.closest('[data-rel]'))return;const n=e.target.closest('[data-n]'),id=n&&n.dataset.n;
+if(id&&S.ideas[id]){if(conn){if(conn!==id)addRel(conn,id);conn=null;tools();return}sel=id;document.querySelectorAll('#world .n').forEach(x=>x.classList.toggle('sel',x.dataset.n===id));tools();const o=S.ideas[id];drag={t:'n',id,sx:e.clientX,sy:e.clientY,ox:o.x,oy:o.y,b:snap(),m:false}}
+else if(!n)drag={t:'p',sx:e.clientX,sy:e.clientY,ox:PX,oy:PY,m:false}});
+document.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.sx,dy=e.clientY-drag.sy;if(!drag.m&&Math.abs(dx)+Math.abs(dy)<4)return;drag.m=true;
+if(drag.t==='n'){const o=S.ideas[drag.id];o.x=Math.round(drag.ox+dx/Z);o.y=Math.round(drag.oy+dy/Z);const el=document.querySelector(`[data-n="${drag.id}"]`);el.style.left=o.x+'px';el.style.top=o.y+'px';lines()}else{PX=drag.ox+dx;PY=drag.oy+dy;tf()}});
+document.addEventListener('pointerup',()=>{if(drag&&drag.m&&drag.t==='n'){U.push(drag.b);R=[];save();render()}drag=null});
+document.addEventListener('wheel',e=>{const mm=e.target.closest('#mm');if(!mm)return;e.preventDefault();const r=mm.getBoundingClientRect();zoom(Z*(e.deltaY<0?1.1:.9),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+function addRel(a,b){if(S.rels.some(r=>(r.a===a&&r.b===b)||(r.a===b&&r.b===a)))return toast('Those ideas are already connected');mut(()=>{S.rels.push({id:uid('r'),a,b,label:''})});toast('Connected')}
+function relModal(id){mrid=id;const r=S.rels.find(x=>x.id===id);modal(`<h3>Relationship</h3><p>${esc(S.ideas[r.a].title)} ↔ ${esc(S.ideas[r.b].title)}</p><label for="rl">Label</label><select id="rl"><option value="">(none)</option>${S.labels.map(l=>`<option ${l===r.label?'selected':''}>${esc(l)}</option>`).join('')}</select><button data-a="newlab">Add custom label</button><div id="lx"></div><p></p><button data-a="rsave" style="background:var(--ac);color:#fff">Save</button> <button data-a="rdel">Remove connection</button> <button data-a="mclose">Cancel</button>`)}
+function setModal(){const s=S.set,cb=(k,t)=>`<label style="font-weight:400"><input type="checkbox" style="width:auto" data-s="${k}" ${s[k]?'checked':''}> ${t}</label>`;
+modal(`<h3>Gamification settings</h3>${cb('on','Enable gamification')}${cb('pts','Show points')}${cb('ach','Show achievements')}${cb('prog','Show progression')}${cb('chal','Enable challenges')}${cb('notif','Enable reward notifications')}${cb('panel','Show My Progress panel')}<label for="sd">Challenge difficulty</label><select id="sd" data-s="diff">${Object.keys(CFG.diff).map(d=>`<option ${d===s.diff?'selected':''}>${d}</option>`).join('')}</select><p class="sm">Turning gamification off keeps your points and achievements and restores the normal checklist.</p><button data-a="mclose">Done</button>`)}
+const A={go,vo:()=>{view='outline';sel=null;conn=null;render()},vm:()=>{view='map';sel=null;conn=null;render()},undo,redo,mclose:closeModal,msave,dup,del,
+add:id=>ideaModal(null,id),edit:id=>ideaModal(id),gset:setModal,gpt:()=>{S.set.panel=S.set.panel?0:1;save();render()},
+chs:id=>{const g=S.G;g.ch[id]=g.ch[id]==='active'?'abandoned':'active';evalG();save();render()},
+aok:()=>{const v=$('#ai').value.trim(),c=cbk;if(!v&&!c.empty)return $('#ae').textContent='Please enter a name.';closeModal();c.f(v)},yok:()=>{const c=cbk;closeModal();c.f()},
+nick:()=>ask('Display name (leave empty for "Guest")',S.nick==='Guest'?'':S.nick,v=>{S.nick=v||'Guest';save();render()},true),
+newcat:()=>{$('#cx').innerHTML='<input id="ci" placeholder="New category name" style="margin-top:6px"> <button data-a="newcat2">Add</button>';$('#ci').focus()},
+newcat2:()=>{const n=$('#ci').value.trim();if(!n||S.cats.includes(n))return toast('Enter a new, unused name');mut(()=>{S.cats.push(n)});$('#mc').innerHTML=catOpts(n);$('#cx').innerHTML=''},
+rencat:()=>{window.rco=$('#mc').value;$('#cx').innerHTML='<input id="ci" value="'+esc(window.rco)+'" style="margin-top:6px"> <button data-a="rencat2">Rename</button>';$('#ci').select()},
+rencat2:()=>{const o=window.rco,n=$('#ci').value.trim();if(!n||n===o||S.cats.includes(n))return toast('Enter a new, unused name');mut(()=>{S.cats[S.cats.indexOf(o)]=n;Object.values(S.ideas).forEach(i=>{if(i.cat===o)i.cat=n})});$('#mc').innerHTML=catOpts(n);$('#cx').innerHTML=''},
+bk:()=>{S.bankC=!S.bankC;save();render()},
+addsec:()=>ask('New section name','',n=>{mut(()=>{S.secs.push({id:uid('s'),name:n,collapsed:false,ideas:[]})});toast('Section added')}),
+ren:id=>{const s=sec(id);ask('Rename section',s.name,n=>{if(n!==s.name)mut(()=>{s.name=n})})},
+dsec:id=>{const s=sec(id);yes(`Delete "${esc(s.name)}"?`+(s.ideas.length?` Its ${s.ideas.length} idea(s) will be moved to the Idea Bank.`:''),()=>{mut(()=>{s.ideas.forEach(i=>S.bank.push(i));S.secs=S.secs.filter(x=>x!==s)});toast('Section deleted')})},
+up:id=>mv(id,-1),dn:id=>mv(id,1),tog:id=>{const s=sec(id);s.collapsed=!s.collapsed;save();render()},
+conn:()=>{conn=sel;tools()},cancelc:()=>{conn=null;tools()},zi:()=>{const m=$('#mm');zoom(Z*1.2,m.clientWidth/2,m.clientHeight/2)},zo:()=>{const m=$('#mm');zoom(Z/1.2,m.clientWidth/2,m.clientHeight/2)},fit,
+newlab:()=>{$('#lx').innerHTML='<input id="li" placeholder="Custom label" style="margin-top:6px"> <button data-a="newlab2">Add</button>';$('#li').focus()},
+newlab2:()=>{const n=$('#li').value.trim();if(!n||S.labels.includes(n))return toast('Enter a new, unused label');S.labels.push(n);$('#rl').insertAdjacentHTML('beforeend',`<option selected>${esc(n)}</option>`);$('#rl').value=n;$('#lx').innerHTML='';save()},
+rsave:()=>{const r=S.rels.find(x=>x.id===mrid),l=$('#rl').value;if(l!==r.label)mut(()=>{r.label=l});closeModal()},
+rdel:()=>{const r=S.rels.find(x=>x.id===mrid);mut(()=>{S.rels=S.rels.filter(x=>x!==r)});closeModal();toast('Connection removed')},
+finish:()=>modal('<h3>Finish planning?</h3><p>Your outline is saved in this browser and you can keep editing it while drafting. Finishing does not depend on points, achievements or challenges.</p><button data-a="fin2" style="background:var(--ac);color:#fff">Yes, finish planning</button> <button data-a="mclose">Not yet</button>'),
+fin2:()=>{S.done=1;award(S.G.f,'fin',CFG.xp.fin,'Planning finished');evalG();save();render();modal('<h3>Planning finished</h3><p>Your plan is saved. You can reopen and edit it at any time.</p><button data-a="mclose">Continue</button>')},
+reset:()=>modal(`<h3>Reset workspace?</h3><p><b>Warning:</b> this permanently deletes your topic, ideas, sections, relationships, points, achievements and challenge progress from this browser. Your display name and gamification settings are kept.</p><label style="font-weight:400"><input type="checkbox" id="rc" style="width:auto"> I understand and want to reset</label><p></p><button data-a="rst">Reset workspace</button> <button data-a="mclose">Cancel</button>`),
+rst:()=>{if(!$('#rc').checked)return toast('Tick the confirmation box first');keep={nick:S.nick,set:S.set};localStorage.removeItem(KEY);S=null;closeModal();entry()}};
+function reorderSec(id,target,after){mut(()=>{const s=sec(id);S.secs=S.secs.filter(x=>x!==s);let i=S.secs.findIndex(x=>x.id===target);S.secs.splice(i+(after?1:0),0,s)});toast('Section moved')}
+function mv(id,d){const i=S.secs.findIndex(s=>s.id===id),j=i+d;if(j<0||j>=S.secs.length)return;mut(()=>{const t=S.secs[i];S.secs[i]=S.secs[j];S.secs[j]=t})}
+document.addEventListener('click',e=>{const r=e.target.closest('[data-rel]');if(r)return relModal(r.dataset.rel);
+const c=e.target.closest('[data-card]');if(c&&!e.target.closest('button')){sel=c.dataset.card;document.querySelectorAll('.card').forEach(x=>x.classList.toggle('sel',x===c))}
+const b=e.target.closest('[data-a]');if(b&&A[b.dataset.a])A[b.dataset.a](b.dataset.id)});
+document.addEventListener('change',e=>{const t=e.target;if(!S)return;
+if(t.dataset.ck!==undefined){S.check[t.dataset.ck]=t.checked;save();return}
+if(t.dataset.rv!==undefined){S.reviewed=t.checked;evalG();save();render();return}
+if(t.dataset.s){const k=t.dataset.s;S.set[k]=k==='diff'?t.value:(t.checked?1:0);evalG();save();render();setModal();return}
+if(t.dataset.f==='topic'){const v=t.value.trim();if(!v){toast('Topic cannot be empty');return render()}if(v!==S.topic)mut(()=>{S.topic=v})}
+if(t.dataset.f==='pos'&&t.value!==S.pos)mut(()=>{S.pos=t.value;award(S.G.f,'pos',CFG.xp.pos,'Position selected')})});
+document.addEventListener('dragstart',e=>{const sh=e.target.closest('[data-sdrag]');if(sh){dragSec=sh.dataset.sdrag;e.dataTransfer.setData('text/plain',dragSec);const c=sh.closest('.sec');if(c)e.dataTransfer.setDragImage(c,10,10);document.body.classList.add('dragging-s');return}const h=e.target.closest('[data-drag]');if(!h)return;dragId=h.dataset.drag;e.dataTransfer.setData('text/plain',dragId);const c=h.closest('.card');if(c)e.dataTransfer.setDragImage(c,10,10);document.body.classList.add('dragging');sel=dragId});
+document.addEventListener('dragend',()=>{dragSec=null;dragId=null;document.body.classList.remove('dragging','dragging-s');document.querySelectorAll('.over').forEach(x=>x.classList.remove('over'))});
+document.addEventListener('dragover',e=>{if(dragSec){const s=e.target.closest('.sec');if(s){e.preventDefault();document.querySelectorAll('.over').forEach(x=>x.classList.remove('over'));s.classList.add('over')}return}const d=e.target.closest('[data-drop]');if(d&&dragId){e.preventDefault();document.querySelectorAll('.over').forEach(x=>x.classList.remove('over'));d.classList.add('over')}});
+document.addEventListener('drop',e=>{if(dragSec){const s=e.target.closest('.sec'),id=dragSec;dragSec=null;document.body.classList.remove('dragging-s');if(s&&s.dataset.drop!==id){e.preventDefault();const r=s.getBoundingClientRect();reorderSec(id,s.dataset.drop,e.clientY>r.top+r.height/2)}return}const d=e.target.closest('[data-drop]');if(!d||!dragId)return;e.preventDefault();const c=e.target.closest('[data-card]'),id=dragId;dragId=null;document.body.classList.remove('dragging');moveTo(id,d.dataset.drop,c&&c.dataset.card)});
+try{const raw=localStorage.getItem(KEY);if(raw){S=JSON.parse(raw);S.G=S.G||newG();S.set=Object.assign(newSet(),S.set||{});S.nick=S.nick||'Guest';S.secs=S.secs||[];render()}else entry()}catch(e){entry()}
+</script></body></html>
